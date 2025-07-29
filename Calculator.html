@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>City Bank Plc Incentive Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-lg">
+
+    <!-- Logo -->
+    <div class="flex justify-center mb-4">
+       <img src="https://images.seeklogo.com/logo-png/26/1/city-bank-logo-png_seeklogo-263036.png" alt="City Bank Logo" style="width: 120px;">
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-center mb-2 text-Red-700">City Bank Plc</h1>
+    <h2 class="text-xl text-center mb-6 text-Red-600">Incentive Achievement Calculator</h2>
+
+    <!-- Input Fields -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="font-semibold">ON US DBV (%)</label>
+        <input id="dbv" type="number" class="w-full border rounded px-3 py-2" placeholder="e.g. 90">
+      </div>
+      <div>
+        <label class="font-semibold">MDR (%)</label>
+        <input id="mdr" type="number" class="w-full border rounded px-3 py-2" placeholder="e.g. 78">
+      </div>
+      <div>
+        <label class="font-semibold">Active Outlet (%)</label>
+        <input id="outlet" type="number" class="w-full border rounded px-3 py-2" placeholder="e.g. 77">
+      </div>
+      <div>
+        <label class="font-semibold">Terminal Visit (%)</label>
+        <input id="visit" type="number" class="w-full border rounded px-3 py-2" placeholder="e.g. 92">
+      </div>
+    </div>
+
+    <!-- Button -->
+    <button onclick="calculateAchievement()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded w-full">Calculate</button>
+
+    <!-- Result -->
+    <div id="result" class="mt-6 text-xl font-bold text-center text-green-800 bg-green-100 border border-green-300 p-4 rounded"></div>
+
+    <!-- Footer -->
+    <div class="mt-10 text-center text-sm text-gray-500">
+      Created by <strong>Jahidul Islam Reyad</strong><br>
+      Merchant Business Team, CTG
+    </div>
+  </div>
+
+  <script>
+    function calculateAchievement() {
+      const dbv = parseFloat(document.getElementById('dbv').value) || 0;
+      const mdr = parseFloat(document.getElementById('mdr').value) || 0;
+      const outlet = parseFloat(document.getElementById('outlet').value) || 0;
+      const visit = parseFloat(document.getElementById('visit').value) || 0;
+
+      const dbvScore = (dbv * 0.45);
+      const mdrScore = (mdr * 0.30);
+
+      let outletScore = (outlet * 0.15);
+      outletScore = outletScore > 18.5 ? 18.5 : outletScore;
+
+      let visitScore = (visit * 0.10);
+      visitScore = visitScore > 12.5 ? 12.5 : visitScore;
+
+      const total = dbvScore + mdrScore + outletScore + visitScore;
+
+      document.getElementById('result').innerHTML = `
+        <div>Total Achievement: <strong>${total.toFixed(2)}%</strong></div>
+        <div class="mt-2 text-sm text-gray-600">
+          DBV: ${dbvScore.toFixed(2)}%, 
+          MDR: ${mdrScore.toFixed(2)}%, 
+          Active Outlet: ${outletScore.toFixed(2)}%, 
+          Terminal Visit: ${visitScore.toFixed(2)}%
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
